@@ -284,8 +284,8 @@ def vita():
 def archivio():
     p = "../"
     def fig(src, it, en): return f'<figure><img loading="lazy" src="{p}img/{src}" alt="{esc(it)}"><figcaption>{L(it, en)}</figcaption></figure>'
-    shop = fig("sculture-cammello1.jpg", "In bottega: <i>Gruppo</i> (1993) appena sbozzato, tra i trucioli.", "In the workshop: <i>Gruppo</i> (1993) freshly roughed out, among the shavings.") + \
-           fig("sculture-cammello2.jpg", "<i>Gruppo</i> (1993), un'altra vista in bottega.", "<i>Gruppo</i> (1993), another view in the workshop.") + \
+    shop = fig(disp("sculture-cammello1.jpg"), "<i>Gruppo</i> (1993) appena sbozzato.", "<i>Gruppo</i> (1993), freshly roughed out.") + \
+           fig(disp("sculture-cammello2.jpg"), "<i>Gruppo</i> (1993), un'altra vista.", "<i>Gruppo</i> (1993), another view.") + \
            fig("sculture-bernoccolo1.jpg", "<i>Donna al sole (in piedi)</i>, 2003, sollevata per la fotografia.", "<i>Donna al sole (in piedi)</i>, 2003, held up for the photograph.") + \
            fig("sculture-foto-di-gruppo-2.jpg", "Sculture nel cortile.", "Sculptures in the courtyard.") + \
            fig("sculture-sagoma.jpg", "Accanto ad <i>Atleta</i> (1994).", "Beside <i>Atleta</i> (1994).")
@@ -375,8 +375,8 @@ def journey():
   <p class="j-small">{L("In bottega", "In the workshop")}</p>
   <p class="j-line">{L("Trucioli a terra, un tronco che diventa figura.", "Shavings on the floor, a trunk becoming a figure.")}</p>
   <div class="j-polas">
-    <figure><img loading="lazy" src="img/sculture-cammello1.jpg" alt=""><figcaption>Gruppo, 1993</figcaption></figure>
-    <figure><img loading="lazy" src="img/sculture-cammello2.jpg" alt=""><figcaption>Gruppo, 1993</figcaption></figure>
+    <figure><img loading="lazy" src="img/{cardimg('sculture-cammello1.jpg')}" alt=""><figcaption>Gruppo, 1993</figcaption></figure>
+    <figure><img loading="lazy" src="img/{cardimg('sculture-cammello2.jpg')}" alt=""><figcaption>Gruppo, 1993</figcaption></figure>
     <figure><img loading="lazy" src="img/sculture-bernoccolo2.jpg" alt=""><figcaption>Donna al sole, 2003</figcaption></figure>
   </div></div></section>""")
     total = len(works)
