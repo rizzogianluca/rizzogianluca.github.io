@@ -398,7 +398,7 @@ def journey():
 {''.join(secs)}
 <section class="j-light" data-tone="#7a5a3a" data-ch="after"><div class="bg" style="background-image:url(img/hi/h142.jpg)"></div>
   <div class="txt"><p class="j-small">{L("Fotografie 2007 — 2009", "Photographs 2007 — 2009")}</p><p class="j-line">{L("Nel cortile, al sole, il legno continua a parlare.", "In the courtyard, in the sun, the wood keeps speaking.")}</p></div></section>
-<div class="j-strip"><img loading="lazy" src="img/hi/h01.jpg" alt=""><img loading="lazy" src="img/hi/h53.jpg" alt=""><img loading="lazy" src="img/hi/h12.jpg" alt=""><img loading="lazy" src="img/hi/h101.jpg" alt=""></div>
+<div class="j-strip">{"".join(f'<img loading="lazy" src="img/{ver("hi/" + h + "-galleria.jpg")}" alt="">' for h in ("h01", "h53", "h12", "h101"))}</div>
 <section class="j-end" data-tone="#0d0c0b" data-ch="end"><div>
   <h2>{L("Continua a guardare", "Keep looking")}</h2>
   <p>{L(f"Il catalogo raccoglie {total} opere, ognuna con la sua scheda. Alcune aspettano ancora un nome: forse sai dove si trovano.", f"The catalogue holds {total} works, each with its own record. Some are still waiting for a name: perhaps you know where they are.")}</p>

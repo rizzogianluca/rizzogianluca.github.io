@@ -179,7 +179,7 @@ body.journey{background:var(--night);color:var(--bone);transition:background-col
 .j-light::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(122,90,58,1) 0%,rgba(122,90,58,0) 22%,rgba(0,0,0,0) 55%,rgba(13,12,11,.82) 100%)}
 .j-light .txt{position:relative;z-index:2;padding:0 clamp(1.5rem,7vw,7rem) 12vh;max-width:44rem}
 .j-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--night)}
-.j-strip img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(.85);transition:filter .6s}
+.j-strip img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(.94);transition:filter .6s}
 .j-strip img:hover{filter:none}
 .j-end{min-height:90vh;display:grid;place-items:center;text-align:center;padding:6rem 1.5rem;background:var(--night)}
 .j-end h2{font:500 clamp(2.4rem,6vw,4.4rem)/1.05 var(--serif);margin:0 0 1rem}
