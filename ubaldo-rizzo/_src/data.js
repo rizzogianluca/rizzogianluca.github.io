@@ -983,9 +983,10 @@ window.WORKS = [
 {
 "s": "relief",
 "t": "Cappella – parte superiore",
+"k": "Cappella 1",
 "m": "gesso",
 "me": "plaster",
-"y": "",
+"y": "1972",
 "i": [
 "bassorilievi-cappella-superiore.jpg"
 ],
@@ -994,9 +995,10 @@ window.WORKS = [
 {
 "s": "relief",
 "t": "Cappella – parte centrale",
+"k": "Cappella 2",
 "m": "gesso",
 "me": "plaster",
-"y": "",
+"y": "1972",
 "i": [
 "bassorilievi-cappella-intermedio.jpg"
 ],
@@ -1005,9 +1007,10 @@ window.WORKS = [
 {
 "s": "relief",
 "t": "Cappella – parte inferiore",
+"k": "Cappella 3",
 "m": "gesso",
 "me": "plaster",
-"y": "",
+"y": "1972",
 "i": [
 "bassorilievi-cappella-inferiore.jpg"
 ],

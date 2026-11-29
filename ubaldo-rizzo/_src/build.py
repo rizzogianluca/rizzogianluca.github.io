@@ -39,7 +39,7 @@ def period(w):
     return "2000" if y >= 2000 else str(y // 10 * 10)
 
 order = {"wood": 0, "stone": 1, "relief": 2, "paint": 3}
-works.sort(key=lambda w: (sortyear(w), order[w["s"]], w["t"]))
+works.sort(key=lambda w: (sortyear(w), order[w["s"]], w.get("k", w["t"])))  # "k": optional sort key within a year
 for i, w in enumerate(works, 1):
     w["no"] = f"UR {i:03d}"
     w["id"] = f"ur-{i:03d}-{slug(w['t'])}"
