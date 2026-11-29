@@ -1029,9 +1029,10 @@ window.WORKS = [
 {
 "s": "relief",
 "t": "Cappella – motivo decorativo",
+"k": "Cappella 4",
 "m": "gesso",
 "me": "plaster",
-"y": "",
+"y": "1972",
 "i": [
 "bassorilievi-motivo-cappella.jpg"
 ],
