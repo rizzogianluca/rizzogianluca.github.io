@@ -27,8 +27,12 @@ PERIODS = [("1960", "1960–1969"), ("1970", "1970–1979"), ("1980", "1980–19
 
 def sortyear(w):
     y = w.get("y") or ""
-    m = re.match(r"(\d{4})", y)
-    return int(m.group(1)) + (5 if "–" in y else 0) if m else 9999
+    m = re.match(r"(\d{4})(?:–(\d{2,4}))?", y)
+    if not m: return 9999
+    a = int(m.group(1)); b = m.group(2)
+    if not b: return a
+    b = int(b) if len(b) == 4 else a // 100 * 100 + int(b)
+    return (a + b) // 2   # a range sorts at its midpoint
 def period(w):
     y = sortyear(w)
     if y == 9999: return "nd"

@@ -840,10 +840,13 @@ window.WORKS = [
 },
 {
 "s": "paint",
-"t": "Oblio",
+"t": "Coppia",
+"te": "Couple",
 "m": "olio su tela",
 "me": "oil on canvas",
-"y": "1968",
+"y": "1971–1972",
+"n": "Detta anche Corteggiamento. In precedenza catalogata come Oblio (1968).",
+"ne": "Also known as Courtship. Previously catalogued as Oblio (Oblivion, 1968).",
 "i": [
 "quadri-grande.jpg",
 "quadri-grande-det.jpg"
