@@ -39,18 +39,30 @@ MOORE = [
 DIALOG_H = ("Dialoghi", "Dialogues")
 DIALOG_LEAD = ("Accostamenti, non derivazioni: forme che si rispondono a distanza.",
                "Pairings, not derivations: forms that answer each other across a distance.")
-# (left image, left caption it/en, right work title + year to look up in the catalogue, line it/en)
+# Groups of pairs: (heading it/en, [(left image, left caption it/en, Rizzo image in the catalogue, line it/en)])
 DIALOGS = [
-    ("moore-kenwood.jpg", ("Henry Moore, Two Piece Reclining Figure No. 5, 1963–64", "Henry Moore, Two Piece Reclining Figure No. 5, 1963–64"),
-     ("Donna al sole", "1970"), ("La figura distesa: un corpo che diventa paesaggio, attraversato da un vuoto.", "The reclining figure: a body that becomes landscape, pierced by a void.")),
-    ("moore-madonna.jpg", ("Henry Moore, Madonna con Bambino, 1948", "Henry Moore, Madonna and Child, 1948"),
-     ("Donna con bambino", "1978"), ("Madre e figlio: due forme che si contengono a vicenda.", "Mother and child: two forms that hold each other.")),
-    ("moore-family.jpg", ("Henry Moore, Family Group, 1954", "Henry Moore, Family Group, 1954"),
-     ("Gruppo familiare", "1982"), ("Il gruppo: corpi stretti in un unico blocco.", "The group: bodies drawn together into a single block.")),
-    ("ulivo-forato.jpg", ("Ulivo secolare, dicembre 2006", "Centuries-old olive tree, December 2006"),
-     ("Donna al sole", "2003"), ("Il foro: l'albero lo apre col tempo, lo scultore con la sgorbia.", "The hole: the tree opens it over time, the sculptor with the gouge.")),
-    ("pietra-alveoli.jpg", ("Pietra erosa dal vento e dal mare", "Stone worn by wind and sea"),
-     ("Preghiera", "1968"), ("L'alveolo: superfici scavate che catturano l'ombra.", "The cell: hollowed surfaces that catch the shadow.")),
+    (("La donna distesa", "The reclining woman"), [
+        ("moore-recumbent.jpg", ("Henry Moore, Figura distesa, 1938, pietra di Hornton", "Henry Moore, Recumbent Figure, 1938, Hornton stone"),
+         "sculture-donnalsole1.jpg", ("Il corpo si apre: il vuoto al centro diventa parte della figura.", "The body opens: the void at its centre becomes part of the figure.")),
+        ("moore-festival.jpg", ("Henry Moore, Figura distesa: Festival, 1951, gesso", "Henry Moore, Reclining Figure: Festival, 1951, plaster"),
+         "sculture-im051-1.jpg", ("Il corpo si allunga e si assottiglia, fino a diventare linea nello spazio.", "The body stretches and thins until it becomes a line in space.")),
+        ("moore-elbow.jpg", ("Henry Moore, Donna distesa: gomito, 1981, bronzo", "Henry Moore, Reclining Woman: Elbow, 1981, bronze"),
+         "sculture-zoccolo.jpg", ("Il peso a terra, il busto sollevato: l'abbandono come forma.", "Weight on the ground, torso raised: abandon as form.")),
+        ("moore-draped.jpg", ("Henry Moore, Donna distesa drappeggiata, 1957–58, bronzo", "Henry Moore, Draped Reclining Woman, 1957–58, bronze"),
+         "pietra-18c.jpg", ("La figura distesa nella versione più classica, vicina alla statuaria antica.", "The reclining figure at its most classical, close to ancient statuary.")),
+    ]),
+    (("Madre, figlio, famiglia", "Mother, child, family"), [
+        ("moore-madonna.jpg", ("Henry Moore, Madonna con Bambino, 1948, pietra", "Henry Moore, Madonna and Child, 1948, stone"),
+         "sculture-metam1.jpg", ("Due forme che si contengono a vicenda.", "Two forms that hold each other.")),
+        ("moore-family.jpg", ("Henry Moore, Gruppo familiare, 1954–55, pietra", "Henry Moore, Family Group, 1954–55, stone"),
+         "sculture-gruppofamiliare1.jpg", ("Corpi stretti in un unico blocco.", "Bodies drawn together into a single block.")),
+    ]),
+    (("La natura come maestra", "Nature as teacher"), [
+        ("ulivo-forato.jpg", ("Ulivo secolare, dicembre 2006", "Centuries-old olive tree, December 2006"),
+         "sculture-im012-1.jpg", ("Il foro: l'albero lo apre col tempo, lo scultore con la sgorbia.", "The hole: the tree opens it over time, the sculptor with the gouge.")),
+        ("pietra-alveoli.jpg", ("Pietra erosa dal vento e dal mare", "Stone worn by wind and sea"),
+         "sculture-9c.jpg", ("L'alveolo: superfici scavate che catturano l'ombra.", "The cell: hollowed surfaces that catch the shadow.")),
+    ]),
 ]
 
 CLOSE = ("Pietra, ulivo, Moore: tre maestri silenziosi. Nelle sculture di Nino si riconoscono tutti e tre, ma nessuno prevale. Restano la pazienza del vento, la lentezza dell'albero e lo sguardo di uno scultore moderno, rivolti al legno della sua terra.",
@@ -71,15 +83,19 @@ OLIVE_IMG = [
     ("ulivo-torsione.jpg", "La torsione delle fibre", "The twist of the grain", None),
 ]
 MOORE_IMG = [
-    ("moore-kenwood.jpg", "Two Piece Reclining Figure No. 5, 1963–64, Kenwood House, Londra", "Two Piece Reclining Figure No. 5, 1963–64, Kenwood House, London", "kenwood"),
-    ("moore-ysp.jpg", "Figura distesa drappeggiata, Yorkshire Sculpture Park", "Draped reclining figure, Yorkshire Sculpture Park", "ysp"),
+    ("moore-recumbent.jpg", "Figura distesa, 1938, Tate Britain, Londra", "Recumbent Figure, 1938, Tate Britain, London", "recumbent"),
+    ("moore-festival.jpg", "Figura distesa: Festival, 1951, Tate Britain", "Reclining Figure: Festival, 1951, Tate Britain", "festival"),
+    ("moore-draped.jpg", "Donna distesa drappeggiata, 1957–58, Monaco di Baviera", "Draped Reclining Woman, 1957–58, Munich", "draped"),
+    ("moore-elbow.jpg", "Donna distesa: gomito, 1981, Leeds", "Reclining Woman: Elbow, 1981, Leeds", "elbow"),
     ("moore-madonna.jpg", "Madonna con Bambino, 1948, Barham (Suffolk)", "Madonna and Child, 1948, Barham (Suffolk)", "madonna"),
-    ("moore-family.jpg", "Family Group, 1954, Harlow", "Family Group, 1954, Harlow", "family"),
+    ("moore-family.jpg", "Gruppo familiare, 1954–55, Harlow", "Family Group, 1954–55, Harlow", "family"),
 ]
 # Photo credits (Wikimedia Commons): key -> (author, licence, licence url, file page)
 CREDITS = {
-    "kenwood": ("Andrew Dunn", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/", "https://commons.wikimedia.org/wiki/File:Henry_Moore_-_Two_Piece_Reclining_Figure_5_-_Kenwood.jpg"),
-    "ysp": ("David Sands", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/", "https://commons.wikimedia.org/wiki/File:Reclining_Figure_at_Yorkshire_Sculpture_Park_-_geograph.org.uk_-_519117.jpg"),
+    "recumbent": ("Sailko", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/", "https://commons.wikimedia.org/wiki/File:Henry_moore,_figura_recumbente,_1938.jpg"),
+    "festival": ("14GTR", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Reclining_Figure_Festival_-_Henry_Moore_in_Tate_Britain_01.jpg"),
+    "draped": ("Bengt Oberger", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Henry_Moore_Grosse_Liegende.JPG"),
+    "elbow": ("Philip Halling", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/", "https://commons.wikimedia.org/wiki/File:Reclining_Woman,_Elbow_1981,_Henry_Moore_-_geograph.org.uk_-_5707904.jpg"),
     "madonna": ("mira66", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/", "https://commons.wikimedia.org/wiki/File:1948_Madonna_and_Child_by_Henry_Moore_(4052632209).jpg"),
     "family": ("Steve Cadman", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/", "https://commons.wikimedia.org/wiki/File:Family_Group_by_Henry_Moore.jpg"),
     "sant": ("Sailko", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/", "https://commons.wikimedia.org/wiki/File:Faraglioni_di_sant%27andrea_a_melendugno_07.jpg"),

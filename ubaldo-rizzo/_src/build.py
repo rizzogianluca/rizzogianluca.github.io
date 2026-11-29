@@ -23,7 +23,7 @@ def L(it, en): return f'<span lang="it">{it}</span><span lang="en">{en}</span>'
 
 TYPE = {"wood": ("scultura", "sculpture"), "stone": ("scultura", "sculpture"), "relief": ("bassorilievo", "bas-relief"), "paint": ("pittura / incisione", "painting / print")}
 TYPEKEY = {"wood": "sculpture", "stone": "sculpture", "relief": "relief", "paint": "paint"}
-PERIODS = [("1960", "1960–1969"), ("1970", "1970–1979"), ("1980", "1980–1989"), ("1990", "1990–1999"), ("2000", "2000–2003")]
+PERIODS = [("1960", "1960–1969"), ("1970", "1970–1979"), ("1980", "1980–1989"), ("1990", "1990–1999"), ("2000", "2000–2025")]
 
 def sortyear(w):
     y = w.get("y") or ""
@@ -77,7 +77,7 @@ def head(title, depth, desc="", dark=False, extra=""):
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc or "Ubaldo Rizzo: sculture in legno d'ulivo, pietra e gesso, pitture e incisioni, 1960–2003.")}">
+<meta name="description" content="{esc(desc or "Ubaldo Rizzo: sculture in legno d'ulivo, pietra e gesso, pitture e incisioni, 1960–2025.")}">
 <script>try{{var l=localStorage.getItem("ur-lang");if(l)document.documentElement.dataset.lang=l}}catch(e){{}}</script>
 {FONTS}
 <link rel="stylesheet" href="{p}assets/site.css">
@@ -85,7 +85,7 @@ def head(title, depth, desc="", dark=False, extra=""):
 </head>
 """
 
-NAV = [("", "Percorso", "Journey"), ("opere/", "Opere", "Works"), ("vita/", "Vita e opere", "Life & work"), ("poetica/", "Poetica", "Poetics"), ("archivio/", "Archivio", "Archive"), ("segnala/", "Segnala un'opera", "Report a work")]
+NAV = [("", "Percorso", "Journey"), ("opere/", "Opere", "Works"), ("vita/", "Vita e opere", "Life & work"), ("poetica/", "Poetica", "Poetics"), ("archivio/", "Archivio", "Archive")]
 def bar(depth, current, dark=False):
     p = "../" * depth
     links = "".join(f'<a href="{p}{href}"{" aria-current=\"page\"" if href == current else ""}>{L(it, en)}</a>' for href, it, en in NAV)
@@ -131,7 +131,7 @@ def catalogue():
 {bar(1, "opere/")}
 <main class="page">
   <div class="page-head"><p class="kicker">{L("Catalogo", "Catalogue")}</p><h1 class="title">{L("Opere", "Works")}</h1>
-  <p class="lead">{L(f"{len(works)} opere schedate, dal 1960 al 2003. Ogni opera ha un numero di catalogo e una pagina propria.", f"{len(works)} catalogued works, from 1960 to 2003. Each work has a catalogue number and its own page.")}</p></div>
+  <p class="lead">{L(f"{len(works)} opere schedate dal 1960 a oggi, ognuna con un numero di catalogo e una pagina propria. Le opere fino al 2025 saranno aggiunte presto.", f"{len(works)} catalogued works from 1960 onwards, each with a catalogue number and its own page. Works up to 2025 will be added soon.")}</p></div>
   <div class="tools"><div class="chips">{chips_p}</div></div>
   <div class="tools"><div class="chips">{chips_t}</div>
     <select id="f-mat" aria-label="Materiale">{opts}</select>
@@ -276,9 +276,8 @@ def vita():
     <div><h2 class="sec-h">{L("Mostre e riconoscimenti", "Exhibitions and awards")}</h2><ul class="shows">{shows}</ul></div>
   </section>
   <h2 class="sec-h tl-h">{L("Anno per anno", "Year by year")}</h2>
-  <p class="tl-lead">{L("La vita e le opere datate: dal primo bassorilievo del 1960 alle ultime sculture del 2003.", "His life and the dated works: from the first relief in 1960 to the last sculptures of 2003.")}</p>
+  <p class="tl-lead">{L("La vita e le opere datate, dal primo bassorilievo del 1960. Le opere fino al 2025 saranno aggiunte presto.", "His life and the dated works, from the first relief in 1960. Works up to 2025 will be added soon.")}</p>
   <div class="tl">{rows}</div>
-  <p class="note">{L("Conosci altre date, mostre o luoghi legati a Ubaldo Rizzo? <a href='../segnala/'>Scrivici</a>.", "Do you know other dates, exhibitions or places connected with Ubaldo Rizzo? <a href='../segnala/'>Write to us</a>.")}</p>
 </main>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {foot(1)}"""
@@ -304,7 +303,7 @@ def archivio():
   <div class="page-head"><p class="kicker">{L("Archivio", "Archive")}</p><h1 class="title">{L("Archivio", "Archive")}</h1>
   <p class="lead">{L("Fotografie di lavoro, opere ancora da catalogare e la storia di questo sito.", "Working photographs, works still to be catalogued, and the story of this website.")}</p></div>
   <section class="arch-sec"><h2>{L("La bottega e il cortile", "Workshop and courtyard")}</h2><p>{L("Le opere fotografate dove nascevano e dove venivano messe ad asciugare al sole.", "The works photographed where they were made and where they were set out in the sun.")}</p><div class="arch-grid">{shop}</div></section>
-  <section class="arch-sec"><h2>{L("Opere da identificare", "Works to be identified")}</h2><p>{L("Fotografie scattate tra il 2006 e il 2013 di opere che non compaiono nel catalogo del 2005. Se ne riconosci una — titolo, anno, dove si trova — <a href='../segnala/'>segnalacelo</a>.", "Photographs taken between 2006 and 2013 of works that are not in the 2005 catalogue. If you recognise one — title, year, where it is now — <a href='../segnala/'>let us know</a>.")}</p><div class="arch-grid">{unid}</div></section>
+  <section class="arch-sec"><h2>{L("Opere da identificare", "Works to be identified")}</h2><p>{L("Fotografie scattate tra il 2006 e il 2013 di opere che non compaiono nel catalogo del 2005.", "Photographs taken between 2006 and 2013 of works that are not in the 2005 catalogue.")}</p><div class="arch-grid">{unid}</div></section>
   <section class="arch-sec"><h2>{L("La cappella in 3D", "The chapel relief in 3D")}</h2><p>{L("Le tre parti del bassorilievo della cappella ricomposte in un modello tridimensionale, da girare e illuminare.", "The three sections of the chapel relief put back together as a 3D model you can turn and light.")} <a href="../cappella-3d/">{L("Apri il modello", "Open the model")} →</a></p></section>
   <section class="arch-sec"><h2>{L("Le versioni del sito", "Versions of the website")}</h2><p>{L("Questo sito è il quarto: i primi furono costruiti in famiglia.", "This is the fourth version of the site; the first ones were built in the family.")}</p>
   <div class="versions">
@@ -391,7 +390,7 @@ def journey():
   <div class="ghost"><img src="img/{cutout('sculture-10c.jpg') or 'sculture-10c.jpg'}" alt=""></div>
   <div class="lit"><img src="img/{cutout('sculture-10c.jpg') or 'sculture-10c.jpg'}" alt="Preghiera, legno di ulivo, 1968"></div>
   <span class="j-touchnote">{L("Muovi la luce", "Move the light")}</span>
-  <div class="j-name"><h1>Ubaldo<br>Rizzo</h1><p>{L("Quarant'anni di forme nel legno d'ulivo · 1960 — 2003", "Forty years of forms in olive wood · 1960 — 2003")}</p></div>
+  <div class="j-name"><h1>Ubaldo<br>Rizzo</h1><p>{L("Oltre sessant'anni di forme nel legno d'ulivo · 1960 — 2025", "More than sixty years of forms in olive wood · 1960 — 2025")}</p></div>
   <div class="j-hint">{L("Scorri", "Scroll")}</div>
 </section>
 <section class="j-quote" data-tone="#0d0c0b" data-ch="intro"><blockquote>
@@ -408,8 +407,8 @@ def journey():
 <div class="j-strip">{"".join(f'<img loading="lazy" src="img/{ver("hi/" + h + "-galleria.jpg")}" alt="">' for h in ("h01", "h53", "h12", "h101"))}</div>
 <section class="j-end" data-tone="#0d0c0b" data-ch="end"><div>
   <h2>{L("Continua a guardare", "Keep looking")}</h2>
-  <p>{L(f"Il catalogo raccoglie {total} opere, ognuna con la sua scheda. Alcune aspettano ancora un nome: forse sai dove si trovano.", f"The catalogue holds {total} works, each with its own record. Some are still waiting for a name: perhaps you know where they are.")}</p>
-  <div class="doors"><a class="btn" href="opere/">{L("Tutte le opere", "All works")}</a><a class="btn" href="vita/">{L("Vita e opere", "Life & work")}</a><a class="btn" href="poetica/">{L("Poetica", "Poetics")}</a><a class="btn" href="segnala/">{L("Segnala un'opera", "Report a work")}</a></div>
+  <p>{L(f"Il catalogo raccoglie {total} opere, ognuna con la sua scheda. Altre fotografie saranno aggiunte presto.", f"The catalogue holds {total} works, each with its own record. More photographs will be added soon.")}</p>
+  <div class="doors"><a class="btn" href="opere/">{L("Tutte le opere", "All works")}</a><a class="btn" href="vita/">{L("Vita e opere", "Life & work")}</a><a class="btn" href="poetica/">{L("Poetica", "Poetics")}</a></div>
 </div></section>
 </main>
 <nav class="j-progress" aria-label="Capitoli">{''.join(prog)}</nav>
@@ -429,15 +428,19 @@ def poetica():
         figs = "".join(f'<figure><img loading="lazy" src="{img(f)}" alt="{esc(it)}"><figcaption>{L(esc(it), esc(en))}<span class="cr">{credit(c)}</span></figcaption></figure>' for f, it, en, c in items)
         return f'<div class="po-gal {cls}">{figs}</div>'
     def paras(xs): return "".join(f"<p>{L(esc(a), esc(b))}</p>" for a, b in xs)
-    def find(t, y): return next(w for w in works if w["t"] == t and w.get("y") == y)
+    def byimg(im): return next(w for w in works if im in w["i"])
     dia = ""
-    for f, (ci, ce), (t, y), (li, le) in P.DIALOGS:
-        w = find(t, y)
-        dia += f"""<div class="po-pair">
+    for gi, ((hi, he), pairs) in enumerate(P.DIALOGS):
+        dia += f'<h3 class="po-h3">{L(esc(hi), esc(he))}</h3>'
+        for f, (ci, ce), rim, (li, le) in pairs:
+            w = byimg(rim)
+            wide = gi == 0  # reclining figures: landscape frames
+            dia += f"""<div class="po-pair{' wide' if wide else ''}">
   <figure><img loading="lazy" src="{img(f)}" alt="{esc(ci)}"><figcaption>{L(esc(ci), esc(ce))}</figcaption></figure>
-  <figure><a href="{p}opere/{w['id']}/"><img loading="lazy" src="{p}img/{cardimg(w['i'][0])}" alt="{esc(w['t'])}"></a><figcaption>Ubaldo Rizzo, <a href="{p}opere/{w['id']}/"><i>{L(esc(w['t']), esc(w['te']))}</i></a>, {esc(y)}</figcaption></figure>
+  <figure><a href="{p}opere/{w['id']}/"><img loading="lazy" src="{p}img/{(cutout(rim) if wide else None) or cardimg(rim)}" alt="{esc(w['t'])}"></a><figcaption>Ubaldo Rizzo, <a href="{p}opere/{w['id']}/"><i>{L(esc(w['t']), esc(w['te']))}</i></a>, {L(esc(meta(w)), esc(meta(w, 'en')))}</figcaption></figure>
   <p class="po-line">{L(esc(li), esc(le))}</p></div>"""
-    creds = "".join(f'<li>{credit(k)}</li>' for k in P.CREDITS)
+    subj = {c: (it, en) for f, it, en, c in P.STONE_IMG + P.MOORE_IMG if c}
+    creds = "".join(f'<li>{L(esc(subj[k][0]), esc(subj[k][1]))}: {credit(k)}</li>' for k in P.CREDITS if k in subj)
     body = f"""{head("Poetica — Ubaldo Rizzo", 1, "La genesi delle sculture di Ubaldo «Nino» Rizzo: la pietra leccese scolpita dal vento, gli ulivi secolari del Salento e la lezione di Henry Moore.")}<body>
 {bar(1, "poetica/")}
 <main>
@@ -489,7 +492,7 @@ def revisione():
 {foot(1)}"""
     write("revisione/index.html", body)
 
-catalogue(); work_pages(); vita(); archivio(); segnala(); journey(); cappella3d(); poetica()
+catalogue(); work_pages(); vita(); archivio(); journey(); cappella3d(); poetica()
 open(os.path.join(OUT, "README.md"), "w").write("""# Ubaldo Rizzo — catalogo e percorso (v2)
 
 Static site generated by `_src/build.py` from `_src/data.js`. To fix a caption or add a work, edit `_src/data.js` and run `python3 ubaldo-rizzo/_src/build.py`.
@@ -499,7 +502,6 @@ Static site generated by `_src/build.py` from `_src/data.js`. To fix a caption o
 - `/opere/ur-NNN-title/` — one page per work, with catalogue number and all views
 - `/vita/` — year-by-year chronology of the dated works
 - `/archivio/` — workshop photos, works to be identified, history of the site
-- `/segnala/` — how to report a work
 
 `assets/` holds CSS and JS; `img/` the 2005 archive images; `img/hi/` the 2007–2009 high-resolution photos.
 """)
