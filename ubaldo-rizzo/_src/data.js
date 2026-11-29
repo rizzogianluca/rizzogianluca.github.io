@@ -845,6 +845,7 @@ window.WORKS = [
 "me": "oil on canvas",
 "y": "1968",
 "i": [
+"quadri-grande.jpg",
 "quadri-grande-det.jpg"
 ]
 },
