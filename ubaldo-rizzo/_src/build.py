@@ -155,7 +155,7 @@ def work_pages():
         r0 = w["i"][0] in RESTORED
         anyr = any(im in RESTORED for im in w["i"])
         rest_sw = (f'<div class="restsw"{"" if r0 else " hidden"}><button data-v="r" aria-pressed="true">{L("Restaurata", "Restored")}</button><button data-v="o" aria-pressed="false">{L("Originale", "Original")}</button>'
-                   f'<span class="restnote">{L("Sfondo rimosso, nitidezza e colore migliorati con strumenti di IA. Nessuna parte dell\'opera è stata generata.", "Background removed, sharpness and colour improved with AI tools. No part of the work was generated.")}</span></div>') if anyr else ""
+                   f'<span class="restnote">{(L("Prospettiva raddrizzata, cornice e sfondo esclusi, luce e colore corretti, nitidezza migliorata con strumenti di IA. Nessuna parte dell\'opera è stata generata.", "Perspective straightened, frame and background cropped out, light and colour corrected, sharpness improved with AI tools. No part of the work was generated.") if w["s"] in ("paint", "relief") else L("Sfondo rimosso, nitidezza e colore migliorati con strumenti di IA. Nessuna parte dell\'opera è stata generata.", "Background removed, sharpness and colour improved with AI tools. No part of the work was generated."))}</span></div>') if anyr else ""
         unk = f'<span class="unknown">{L("da completare", "to be completed")}</span>'
         note = f"<div><dt>{L('Note', 'Notes')}</dt><dd>{L(esc(w['n']), esc(w['ne']))}</dd></div>" if w.get("n") else ""
         ld = {"@context": "https://schema.org", "@type": "VisualArtwork", "name": w["t"], "creator": {"@type": "Person", "name": "Ubaldo Rizzo"},
