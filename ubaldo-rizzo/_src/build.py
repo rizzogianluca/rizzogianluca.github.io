@@ -85,7 +85,7 @@ def head(title, depth, desc="", dark=False, extra=""):
 </head>
 """
 
-NAV = [("", "Percorso", "Journey"), ("opere/", "Opere", "Works"), ("vita/", "Vita e opere", "Life & work"), ("archivio/", "Archivio", "Archive"), ("segnala/", "Segnala un'opera", "Report a work")]
+NAV = [("", "Percorso", "Journey"), ("opere/", "Opere", "Works"), ("vita/", "Vita e opere", "Life & work"), ("poetica/", "Poetica", "Poetics"), ("archivio/", "Archivio", "Archive"), ("segnala/", "Segnala un'opera", "Report a work")]
 def bar(depth, current, dark=False):
     p = "../" * depth
     links = "".join(f'<a href="{p}{href}"{" aria-current=\"page\"" if href == current else ""}>{L(it, en)}</a>' for href, it, en in NAV)
@@ -400,18 +400,62 @@ def journey():
   <p class="j-facts">{L("Ubaldo «Nino» Rizzo · Cavallino, 1931 · Accademia di Belle Arti di Lecce, 1964", "Ubaldo “Nino” Rizzo · Cavallino, 1931 · Academy of Fine Arts, Lecce, 1964")}</p>
 </blockquote></section>
 {''.join(secs)}
+<section class="j-poet" data-tone="#1a1611" data-ch="after"><div class="bg" style="background-image:url(img/{ver("poetica/ulivo-forato.jpg")})"></div>
+  <div class="txt"><p class="j-small">{L("Poetica", "Poetics")}</p><p class="j-line">{L("La pietra scavata dal vento, l'ulivo svuotato dai secoli, la lezione di Henry Moore.", "Stone hollowed by the wind, olive trees emptied by the centuries, the lesson of Henry Moore.")}</p>
+  <a class="btn" href="poetica/">{L("Da dove nascono le forme", "Where the forms come from")}</a></div></section>
 <section class="j-light" data-tone="#7a5a3a" data-ch="after"><div class="bg" style="background-image:url(img/hi/h142.jpg)"></div>
   <div class="txt"><p class="j-small">{L("Fotografie 2007 — 2009", "Photographs 2007 — 2009")}</p><p class="j-line">{L("Nel cortile, al sole, il legno continua a parlare.", "In the courtyard, in the sun, the wood keeps speaking.")}</p></div></section>
 <div class="j-strip">{"".join(f'<img loading="lazy" src="img/{ver("hi/" + h + "-galleria.jpg")}" alt="">' for h in ("h01", "h53", "h12", "h101"))}</div>
 <section class="j-end" data-tone="#0d0c0b" data-ch="end"><div>
   <h2>{L("Continua a guardare", "Keep looking")}</h2>
   <p>{L(f"Il catalogo raccoglie {total} opere, ognuna con la sua scheda. Alcune aspettano ancora un nome: forse sai dove si trovano.", f"The catalogue holds {total} works, each with its own record. Some are still waiting for a name: perhaps you know where they are.")}</p>
-  <div class="doors"><a class="btn" href="opere/">{L("Tutte le opere", "All works")}</a><a class="btn" href="vita/">{L("Vita e opere", "Life & work")}</a><a class="btn" href="segnala/">{L("Segnala un'opera", "Report a work")}</a></div>
+  <div class="doors"><a class="btn" href="opere/">{L("Tutte le opere", "All works")}</a><a class="btn" href="vita/">{L("Vita e opere", "Life & work")}</a><a class="btn" href="poetica/">{L("Poetica", "Poetics")}</a><a class="btn" href="segnala/">{L("Segnala un'opera", "Report a work")}</a></div>
 </div></section>
 </main>
 <nav class="j-progress" aria-label="Capitoli">{''.join(prog)}</nav>
 {foot(0, ("journey.js",)).replace('<footer class="footer">', '<footer class="footer" style="border-color:rgba(255,255,255,.08);color:rgba(239,231,218,.5)">')}"""
     write("index.html", body)
+
+# ---------------------------------------------------------------- poetica
+def poetica():
+    import poetica as P
+    p = "../"
+    def img(f): return f'{p}img/{ver("poetica/" + f)}'
+    def credit(key):
+        if not key: return L(*P.FAM)
+        a, lic, lu, page = P.CREDITS[key]
+        return f'{esc(a)} · <a href="{page}" rel="noopener">Wikimedia Commons</a> · <a href="{lu}" rel="noopener">{lic}</a>'
+    def gallery(items, cls=""):
+        figs = "".join(f'<figure><img loading="lazy" src="{img(f)}" alt="{esc(it)}"><figcaption>{L(esc(it), esc(en))}<span class="cr">{credit(c)}</span></figcaption></figure>' for f, it, en, c in items)
+        return f'<div class="po-gal {cls}">{figs}</div>'
+    def paras(xs): return "".join(f"<p>{L(esc(a), esc(b))}</p>" for a, b in xs)
+    def find(t, y): return next(w for w in works if w["t"] == t and w.get("y") == y)
+    dia = ""
+    for f, (ci, ce), (t, y), (li, le) in P.DIALOGS:
+        w = find(t, y)
+        dia += f"""<div class="po-pair">
+  <figure><img loading="lazy" src="{img(f)}" alt="{esc(ci)}"><figcaption>{L(esc(ci), esc(ce))}</figcaption></figure>
+  <figure><a href="{p}opere/{w['id']}/"><img loading="lazy" src="{p}img/{cardimg(w['i'][0])}" alt="{esc(w['t'])}"></a><figcaption>Ubaldo Rizzo, <a href="{p}opere/{w['id']}/"><i>{L(esc(w['t']), esc(w['te']))}</i></a>, {esc(y)}</figcaption></figure>
+  <p class="po-line">{L(esc(li), esc(le))}</p></div>"""
+    creds = "".join(f'<li>{credit(k)}</li>' for k in P.CREDITS)
+    body = f"""{head("Poetica — Ubaldo Rizzo", 1, "La genesi delle sculture di Ubaldo «Nino» Rizzo: la pietra leccese scolpita dal vento, gli ulivi secolari del Salento e la lezione di Henry Moore.")}<body>
+{bar(1, "poetica/")}
+<main>
+<header class="po-hero"><div class="bg" style="background-image:url({img('ulivo-tronco.jpg')})"></div>
+  <div class="txt"><p class="kicker">{L("Genesi e ispirazione", "Genesis and inspiration")}</p><h1>{L(*P.TITLE)}</h1><p class="lead">{L(esc(P.LEAD[0]), esc(P.LEAD[1]))}</p></div></header>
+<div class="page po">
+  <section class="essay po-intro"><div class="essay-body">{paras(P.INTRO)}</div></section>
+  <section class="po-sec"><p class="roman">I</p><h2>{L(*P.STONE_H)}</h2><div class="po-text">{paras(P.STONE)}</div>{gallery(P.STONE_IMG)}</section>
+  <section class="po-sec"><p class="roman">II</p><h2>{L(*P.OLIVE_H)}</h2><div class="po-text">{paras(P.OLIVE)}</div>{gallery(P.OLIVE_IMG, "tall")}</section>
+  <section class="po-sec"><p class="roman">III</p><h2>{L(*P.MOORE_H)}</h2><div class="po-text">{paras(P.MOORE)}</div>{gallery(P.MOORE_IMG)}</section>
+  <section class="po-sec"><p class="roman">IV</p><h2>{L(*P.DIALOG_H)}</h2><p class="po-sub">{L(*P.DIALOG_LEAD)}</p>{dia}</section>
+  <section class="essay po-close"><div class="essay-body"><p>{L(esc(P.CLOSE[0]), esc(P.CLOSE[1]))}</p></div></section>
+  <section class="po-credits"><h2 class="sec-h">{L("Crediti fotografici", "Photo credits")}</h2>
+  <p>{L("Ulivi e pietre: archivio di famiglia Rizzo. Opere di Ubaldo Rizzo: catalogo di questo sito. Le opere di Henry Moore sono riprodotte da fotografie scattate in luoghi pubblici, con licenza libera:", "Olive trees and stones: Rizzo family archive. Works by Ubaldo Rizzo: this site's catalogue. Henry Moore's works are shown in freely licensed photographs taken in public places:")}</p><ul>{creds}</ul></section>
+</div>
+</main>
+{foot(1)}"""
+    write("poetica/index.html", body)
 
 # ---------------------------------------------------------------- revisione (not linked; for the family)
 def revisione():
@@ -445,7 +489,7 @@ def revisione():
 {foot(1)}"""
     write("revisione/index.html", body)
 
-catalogue(); work_pages(); vita(); archivio(); segnala(); journey(); cappella3d()
+catalogue(); work_pages(); vita(); archivio(); segnala(); journey(); cappella3d(); poetica()
 open(os.path.join(OUT, "README.md"), "w").write("""# Ubaldo Rizzo — catalogo e percorso (v2)
 
 Static site generated by `_src/build.py` from `_src/data.js`. To fix a caption or add a work, edit `_src/data.js` and run `python3 ubaldo-rizzo/_src/build.py`.
