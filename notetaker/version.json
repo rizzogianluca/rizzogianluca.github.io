@@ -1,7 +1,7 @@
 {
  "android": {
-  "versionCode": 114,
-  "versionName": "1.3.14",
+  "versionCode": 116,
+  "versionName": "1.3.16",
   "apk": "https://rizzogianluca.github.io/notetaker/MeetingNotetaker.apk"
  },
  "windows": {
