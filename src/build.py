@@ -197,6 +197,7 @@ q.addEventListener('input',run);chips.forEach(b=>b.addEventListener('click',()=>
 
 # ---------------------------------------------------------------- content
 NEWS = [
+    ("2026-12", "Our paper “Energy-Optimal Planning of Vehicular SWIPT Networks under Mobility and Queue Dynamics”, with Laura Finarelli, Fabian Missbrenner and Falko Dressler, has been accepted at <a href=\"https://infocom2027.ieee-infocom.org\">IEEE INFOCOM 2027</a> (Honolulu, May 2027)."),
     ("2026-11", "Two journal papers accepted: <a href=\"https://doi.org/10.1109/TVT.2026.3755568\">“Modeling and Optimization of Vehicular-Enhanced Urban RANs with In-Band Backhaul”</a> in <i>IEEE Transactions on Vehicular Technology</i>, and “An Energy-Aware Multi-Domain Orchestration Architecture for Sustainable 6G Networks”, the journal version of our WONS 2026 paper (UNITY-6G), in <i>Computer Communications</i>."),
     ("2026-09", "<a href=\"https://doi.org/10.1109/TMC.2026.3682564\">“Floating Gossip: Serverless Distributed Learning in Dynamic Scenarios”</a> is published in <i>IEEE Transactions on Mobile Computing</i>."),
     ("2026-06", "Papers presented at ICAPS 2026 on <a href=\"https://doi.org/10.1609/icaps.v36i1.42854\">robust decentralised multi-agent planning</a> and at EuCNC &amp; 6G Summit 2026 on the <a href=\"https://doi.org/10.1109/EuCNC/6GSummit68295.2026.11577429\">UNITY-6G architecture</a>."),
@@ -482,7 +483,7 @@ SP = {
        description=["Simultaneous wireless information and power transfer (SWIPT) lets networks power small devices over the air. This project assesses where wireless power transfer is worth it, for battery-less IoT sensors and for vehicles, in terms of coverage, energy and cost."],
        work=["Model a network that delivers both data and power", "Evaluate coverage and energy efficiency", "Identify configurations and scenarios where it pays off"],
        background="Probability; interest in wireless networks.",
-       related=["Green Operations of SWIPT Networks: The Role of End-User Devices", "Energy-Aware Load Shifting in SWIPT-Enabled IoT Networks"], theme="sustainable-6g"),
+       related=["Energy-Optimal Planning of Vehicular SWIPT Networks under Mobility and Queue Dynamics", "Green Operations of SWIPT Networks: The Role of End-User Devices", "Energy-Aware Load Shifting in SWIPT-Enabled IoT Networks"], theme="sustainable-6g"),
   dict(slug="edge-economics", status="open", title="Economics of edge computing",
        context="Università di Torino · Master thesis",
        summary="Cost models to decide where and when operators should deploy edge (MEC) resources.",
