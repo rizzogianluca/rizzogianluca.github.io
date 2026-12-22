@@ -27,6 +27,7 @@ J | 2014 | Shahzad Ali, Gianluca Rizzo, Vincenzo Mancuso, Vittorio Cozzolino, Ma
 J | 2011 | Marco Ajmone Marsan, Antonio Fernández Anta, Vincenzo Mancuso, Balaji Rengarajan, Pedro Reviriego Vasallo, Gianluca Rizzo | A Simple Analytical Model for Energy Efficient Ethernet | IEEE Communications Letters, 15(7):773–775 | 10.1109/LCOMM.2011.060111.110973 |
 J | 2005 | Gianluca Rizzo, Jean-Yves Le Boudec | “Pay Bursts Only Once” Does Not Hold for Non-FIFO Guaranteed Rate Nodes | Performance Evaluation, 62(1–4):366–381 | 10.1016/j.peva.2005.07.004 |
 
+C | 2027 | Berk Buzcu, Gianluca Rizzo, Falko Dressler, Davide Calvaresi | Bounded Flexibility for High Utilization in Time Critical Multi-Agent Systems | AAMAS 2027, to appear | |
 C | 2027 | Laura Finarelli, Fabian Missbrenner, Falko Dressler, Gianluca Rizzo | Energy-Optimal Planning of Vehicular SWIPT Networks under Mobility and Queue Dynamics | IEEE INFOCOM 2027, to appear | |
 C | 2026 | Ahmed Hasan Ansari, Florian Klingler, Gianluca Rizzo, Falko Dressler | Feasibility of Using Mobile Base Stations for Improved Resilience and Reduced Energy Footprint | IEEE GLOBECOM, to appear | |
 C | 2026 | Nhat Nguyen, Duong Nguyen, Gianluca Rizzo, Hung Nguyen | Boltzmann-based Exploration for Robust Decentralized Multi-Agent Planning | ICAPS 2026, pp. 404–408 | 10.1609/icaps.v36i1.42854 |

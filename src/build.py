@@ -197,6 +197,7 @@ q.addEventListener('input',run);chips.forEach(b=>b.addEventListener('click',()=>
 
 # ---------------------------------------------------------------- content
 NEWS = [
+    ("2026-12", "Our paper “Bounded Flexibility for High Utilization in Time Critical Multi-Agent Systems”, with Berk Buzcu, Falko Dressler and Davide Calvaresi, has been accepted at <a href=\"https://warwick.ac.uk/fac/sci/dcs/aamas2027/\">AAMAS 2027</a> (Hanoi, May 2027)."),
     ("2026-12", "Our paper “Energy-Optimal Planning of Vehicular SWIPT Networks under Mobility and Queue Dynamics”, with Laura Finarelli, Fabian Missbrenner and Falko Dressler, has been accepted at <a href=\"https://infocom2027.ieee-infocom.org\">IEEE INFOCOM 2027</a> (Honolulu, May 2027)."),
     ("2026-11", "Two journal papers accepted: <a href=\"https://doi.org/10.1109/TVT.2026.3755568\">“Modeling and Optimization of Vehicular-Enhanced Urban RANs with In-Band Backhaul”</a> in <i>IEEE Transactions on Vehicular Technology</i>, and “An Energy-Aware Multi-Domain Orchestration Architecture for Sustainable 6G Networks”, the journal version of our WONS 2026 paper (UNITY-6G), in <i>Computer Communications</i>."),
     ("2026-09", "<a href=\"https://doi.org/10.1109/TMC.2026.3682564\">“Floating Gossip: Serverless Distributed Learning in Dynamic Scenarios”</a> is published in <i>IEEE Transactions on Mobile Computing</i>."),
