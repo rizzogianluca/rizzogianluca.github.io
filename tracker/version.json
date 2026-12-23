@@ -1,8 +1,8 @@
 {
  "android": {
-  "versionCode": 109,
-  "versionName": "1.0.9",
+  "versionCode": 110,
+  "versionName": "1.0.10",
   "apk": "https://rizzogianluca.github.io/tracker/LocationTracker.apk",
-  "date": "2026-12-23T11:24:08Z"
+  "date": "2026-12-23T11:37:19Z"
  }
 }
