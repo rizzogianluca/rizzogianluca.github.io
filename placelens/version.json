@@ -1,9 +1,9 @@
 {
  "android": {
-  "versionCode": 5,
-  "versionName": "1.3",
+  "versionCode": 6,
+  "versionName": "1.4",
   "apk": "https://rizzogianluca.github.io/placelens/PlaceLens.apk",
-  "sha256": "bf63964f6678e04cf8ffd8765686cbd2b98ecf35b540760386aa0a4d71edd985",
-  "date": "2026-12-23T13:20:51Z"
+  "sha256": "bb38c2ae79a6ad5660637dd14c488ba51ad03eb069f8ddbd38c3b0308ed3da69",
+  "date": "2026-12-25T07:13:04Z"
  }
 }
