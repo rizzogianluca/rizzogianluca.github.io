@@ -1,9 +1,9 @@
 {
  "android": {
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": 3,
+  "versionName": "1.2",
   "apk": "https://rizzogianluca.github.io/mover/Mover.apk",
-  "sha256": "a548af48f4a748f7afd00df7fd932524178380cc80bf8978262d90be05dab4af",
-  "date": "2026-12-30T15:08:56Z"
+  "sha256": "c7d6741ae6a07b9e558e16dbdbd1ba84f530b7bf2bc8a642cd168a35e8a9f6db",
+  "date": "2026-12-30T15:57:06Z"
  }
 }
